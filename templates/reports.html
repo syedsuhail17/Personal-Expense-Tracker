@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Reports — LedgerFlow{% endblock %}
+{% block page_title %}Expense Reports{% endblock %}
+{% block content %}
+<div class="two-col-grid">
+  <section class="panel">
+    <h2>Daily Expenses (Last 14 Days)</h2>
+    <canvas id="dailyChart" height="220"></canvas>
+  </section>
+  <section class="panel">
+    <h2>Category Breakdown</h2>
+    <canvas id="categoryChart" height="220"></canvas>
+  </section>
+  <section class="panel">
+    <h2>Weekly Expenses (Last 8 Weeks)</h2>
+    <canvas id="weeklyChart" height="220"></canvas>
+  </section>
+  <section class="panel">
+    <h2>Monthly Expenses</h2>
+    <canvas id="monthlyChart" height="220"></canvas>
+  </section>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (typeof loadExpenseCharts === "function") {
+      loadExpenseCharts();
+    }
+  });
+</script>
+{% endblock %}

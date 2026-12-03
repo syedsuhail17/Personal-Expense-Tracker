@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sign In — LedgerFlow{% endblock %}
+{% block auth_content %}
+<div class="auth-card">
+  <h1 class="auth-title">Sign in to LedgerFlow</h1>
+  <p class="auth-subtitle">Track daily spending, manage categories, and view monthly reports.</p>
+  <form method="POST" action="{{ url_for('login') }}" class="stack-form">
+    <div class="form-group">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" required placeholder="student@university.edu" />
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required placeholder="Enter your password" />
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+  </form>
+  <p class="auth-switch">Don't have an account? <a href="{{ url_for('register') }}">Create an account</a></p>
+</div>
+{% endblock %}

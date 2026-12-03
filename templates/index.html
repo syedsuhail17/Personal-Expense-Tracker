@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — LedgerFlow{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Expenses</div>
+    <div class="kpi-value tabular">₹{{ "%.2f"|format(total_expenses) }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Today's Expenses</div>
+    <div class="kpi-value tabular">₹{{ "%.2f"|format(today_expenses) }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">This Month</div>
+    <div class="kpi-value tabular">₹{{ "%.2f"|format(monthly_expenses) }}</div>
+  </div>
+</div>
+
+<div class="two-col-grid">
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Category Statistics</h2>
+      <a href="{{ url_for('reports') }}" class="text-link">Full reports</a>
+    </div>
+    {% if category_stats %}
+    <div class="category-list">
+      {% for row in category_stats %}
+      <div class="category-row">
+        <div>
+          <span class="cat-name">{{ row.category }}</span>
+          <span class="cat-count">{{ row.count }} entries</span>
+        </div>
+        <div class="tabular cat-total">₹{{ "%.2f"|format(row.total) }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-note">No expenses logged yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Recent Transactions</h2>
+      <a href="{{ url_for('view_expenses') }}" class="text-link">View all</a>
+    </div>
+    {% if recent_transactions %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th class="num">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tx in recent_transactions %}
+        <tr>
+          <td>{{ tx.title }}</td>
+          <td>{{ tx.category }}</td>
+          <td class="tabular">{{ tx.expense_date }}</td>
+          <td class="num tabular">₹{{ "%.2f"|format(tx.amount) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty-note">Add your first expense to see recent activity.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
